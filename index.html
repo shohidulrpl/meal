@@ -3,184 +3,396 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CTG Canteen Portal</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>CTG Canteen Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
-        /* --- OCEAN WAVE BACKGROUND --- */
-        html, body { 
-            height: 100%; 
-            overflow: hidden; 
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ff5e62 0%, #ff9966 100%);
+            --button-gradient: linear-gradient(135deg, #ff6d5a 0%, #ff3b7c 100%);
+            --deep-bg: #1e1b4b; 
+            
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
-            margin: 0;
+            background: var(--deep-bg);
+            background: linear-gradient(180deg, #2b32b2 0%, #141517 100%);
+            color: var(--text-main);
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            text-align: center;
-            color: #fff;
-            background: radial-gradient(ellipse at center, rgba(255,254,234,1) 0%, rgba(255,254,234,1) 35%, #B7E8EB 100%);
-            position: relative;
+            min-height: 100vh;
         }
 
-        .ocean { 
-            height: 5%;
-            width:100%;
-            position:absolute;
-            bottom:0;
-            left:0;
-            background: #015871;
-            z-index: -1;
-        }
-
-        .wave {
-            background: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/85486/wave.svg) repeat-x; 
-            position: absolute;
-            top: -198px;
-            width: 6400px;
-            height: 198px;
-            animation: wave 7s cubic-bezier( 0.36, 0.45, 0.63, 0.53) infinite;
-            transform: translate3d(0, 0, 0);
-        }
-
-        .wave:nth-of-type(2) {
-            top: -175px;
-            animation: wave 7s cubic-bezier( 0.36, 0.45, 0.63, 0.53) -.125s infinite, swell 7s ease -1.25s infinite;
-            opacity: 1;
-        }
-
-        @keyframes wave {
-            0% { margin-left: 0; }
-            100% { margin-left: -1600px; }
-        }
-
-        @keyframes swell {
-            0%, 100% { transform: translate3d(0,-25px,0); }
-            50% { transform: translate3d(0,5px,0); }
-        }
-        
-        /* --- "GLASSMORPHISM" CONTAINER --- */
-        .container {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-            padding: 40px;
-            width: 90%;
-            max-width: 500px;
-            box-sizing: border-box;
-            animation: fadeIn 1s ease-out;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h1 {
-            color: #333;
-            font-size: 32px;
-            margin-bottom: 25px;
+        /* Top App Bar Simulation */
+        .app-bar {
+            width: 100%;
+            padding: 20px 20px;
+            color: white;
+            font-size: 18px;
             font-weight: 500;
-            text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+            background-color: transparent;
+            margin-bottom: 10px;
         }
 
-        .button {
+        /* Main Card Container */
+        .dashboard-card {
+            background-color: var(--card-bg);
+            width: 92%;
+            max-width: 450px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            border-top: 10px solid #ff6d5a; 
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        /* Header Area */
+        .header {
+            text-align: center;
+            padding: 35px 20px 15px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* The Pink Stats Box */
+        .stats-container {
+            padding: 0 20px;
+            margin-bottom: 25px;
+        }
+
+        .stats-box {
+            background: #fff5f5;
+            border: 1px solid #ffe4e1;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Blue Month Pill */
+        .month-pill {
+            background-color: #041499;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            width: fit-content;
+            margin: 0 auto; 
+        }
+
+        /* Total Meal Display Row - 3D Shape */
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff; 
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 
+                0 10px 15px -3px rgba(0, 0, 0, 0.05),
+                0 4px 6px -2px rgba(0, 0, 0, 0.025),
+                inset 0 -4px 0 rgba(226, 232, 240, 0.6), 
+                inset 0 2px 0 rgba(255, 255, 255, 0.9);  
+        }
+
+        .total-label {
+            background-color: transparent; 
+            color: #1e293b;
+            padding: 0; 
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .stats-value {
+            font-size: 52px;
+            line-height: 1;
+            font-weight: 800;
+            background: var(--button-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Date & Meal Selection Area */
+        .action-area {
+            padding: 0 20px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+
+        .select-wrapper {
+            flex: 1;
+        }
+
+        .meal-wrapper {
+            width: 85px;
+            text-align: center;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            height: 52px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #ffffff;
+            outline: none;
+            padding: 0 12px;
+        }
+
+        input[type="text"] {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: #ff3b7c; 
+            padding: 0;
+            cursor: default;
+        }
+
+        .separator {
+            padding-bottom: 15px;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* Footer & Button */
+        .footer {
+            padding: 20px 20px 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-admin {
+            background: var(--button-gradient);
+            color: #ffffff;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background-color: rgba(0, 123, 255, 0.8);
-            color: #fff;
-            padding: 16px 30px;
-            font-size: 18px;
-            font-weight: 600;
-            border: none;
-            border-radius: 50px;
+            gap: 10px;
+            font-family: inherit;
             text-decoration: none;
-            cursor: pointer;
-            margin: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 25px rgba(255, 59, 124, 0.4);
+            border: none;
+            transition: transform 0.2s;
         }
-        .button:hover {
-            background-color: #0056b3;
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+
+        .btn-admin:active {
+            transform: scale(0.96);
         }
-        .admin-panel-button {
-            background-color: rgba(167, 65, 34, 0.8);
+        
+        .loading {
+            opacity: 0.5;
+            animation: pulse 1.5s infinite;
+            font-size: 20px !important;
+            -webkit-text-fill-color: var(--text-muted);
         }
-        #admin-panel-link {
-            display: none;
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
         }
 
         /* --- MODAL STYLES --- */
         .modal-overlay {
-            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); justify-content: center; align-items: center;
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.6); 
+            backdrop-filter: blur(5px); 
+            justify-content: center; 
+            align-items: center;
         }
         .modal-content {
-            background-color: #fefefe; color: #333; padding: 30px; border-radius: 12px; width: 90%; max-width: 400px; position: relative;
+            background-color: #fefefe; 
+            color: #333; 
+            padding: 30px; 
+            border-radius: 12px; 
+            width: 90%; 
+            max-width: 400px; 
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .modal-content h2 {
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #1e293b;
         }
         .close-button {
-            color: #aaa; position: absolute; top: 10px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer;
+            color: #aaa; 
+            position: absolute; 
+            top: 10px; 
+            right: 20px; 
+            font-size: 28px; 
+            font-weight: bold; 
+            cursor: pointer;
+            transition: color 0.3s;
         }
-        .form-group { margin-bottom: 20px; text-align: left; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .close-button:hover {
+            color: #ff3b7c;
+        }
+        .form-group { 
+            margin-bottom: 20px; 
+            text-align: left; 
+        }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            font-size: 14px;
+        }
         .form-group input {
-            width: 100%; padding: 12px; border: 2px solid #ccc; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif;
+            width: 100%; 
+            padding: 14px; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            transition: border-color 0.3s;
         }
-        .submit-btn { width: 100%; background-color: #28a745; }
-        .message { margin-top: 15px; padding: 10px; border-radius: 5px; font-weight: 600; display: none; }
+        .form-group input:focus {
+            border-color: #28a745;
+            outline: none;
+        }
+        .submit-btn { 
+            width: 100%; 
+            background-color: #28a745; 
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+        .message { 
+            margin-top: 15px; 
+            padding: 10px; 
+            border-radius: 5px; 
+            font-weight: 600; 
+            display: none; 
+            font-size: 14px;
+        }
         .message.error { display: block; background-color: #f8d7da; color: #721c24; }
         .message.success { display: block; background-color: #d4edda; color: #155724; }
 
-        .footer { 
-            margin-top: 20px; font-size: 14px; color: #015871; font-weight: 600;
-        }
-        @media (max-width: 768px) {
-            h1 { font-size: 28px; }
-            .button { width: 100%; margin: 10px 0; }
-        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Welcome to CTG Canteen</h1>
-        
-        <a href="https://n8n-56.onrender.com/form/d21e2d96-d07e-40cc-aed0-f272bc1be40b" id="admin-panel-link-2">
-            <button class="button admin-panel-button">
-                <i class="fa-solid fa-sliders"></i> Meal Submission
-            </button>
-        </a>
-			
-		
-        <button class="button" id="admin-login-btn">
-            <i class="fa-solid fa-lock"></i> Admin Login
-        </button>
 
-        <a href="https://shohidulrpl.github.io/canteen2/" target="_blank" id="admin-panel-link">
-            <button class="button admin-panel-button">
-                <i class="fa-solid fa-sliders"></i> Admin Panel
+    <div class="app-bar">CTG Canteen</div>
+
+    <div class="dashboard-card">
+        <div class="header">
+            <h1>🍽️ Chattogram Canteen</h1>
+            <p>Menu & Database Management</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stats-box">
+                <div class="month-pill" id="dynamic-month-pill">Month: Loading...</div>
+                
+                <div class="total-row">
+                    <div class="total-label">Total Meal:</div>
+                    <div class="stats-value" id="total-meal-display">--</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-area">
+            <div class="input-group select-wrapper">
+                <label for="date-select">SELECT DATE</label>
+                <select id="date-select">
+                    <!-- Options populated dynamically by JS -->
+                </select>
+            </div>
+
+            <div class="separator">-</div>
+
+            <div class="input-group meal-wrapper">
+                <label for="meal-input">TODAY'S<br>MEAL</label>
+                <input type="text" id="meal-input" placeholder="0" readonly>
+            </div>
+        </div>
+
+        <div class="footer">
+            <!-- Button changed to trigger the modal -->
+            <button id="admin-login-btn" class="btn-admin">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                Admin Login
             </button>
-        </a>
+        </div>
     </div>
 
-    <footer class="footer">
-        CTG Canteen Portal &copy; 2026
-    </footer>
-
-    <div class="ocean">
-        <div class="wave"></div>
-        <div class="wave"></div>
-    </div>
-
+    <!-- Login Modal -->
     <div id="login-modal" class="modal-overlay">
         <div class="modal-content">
             <span class="close-button">&times;</span>
@@ -192,58 +404,140 @@
                 </div>
                 <div class="form-group">
                     <label for="password">Password:</label>
+                    <!-- Type changed to password for security -->
                     <input type="password" id="password" name="password" required>
                 </div>
                 <div id="login-message" class="message"></div>
-                <button type="submit" class="button submit-btn">Login</button>
+                <button type="submit" class="submit-btn">Login</button>
             </form>
         </div>
     </div>
-    
+
     <script>
-        const adminLoginBtn = document.getElementById('admin-login-btn');
-        const loginModal = document.getElementById('login-modal');
-        const closeBtn = document.querySelector('.close-button');
-        const loginForm = document.getElementById('login-form');
-        const adminPanelLink = document.getElementById('admin-panel-link');
-        const loginMessage = document.getElementById('login-message');
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateSelect = document.getElementById('date-select');
+            const totalMealDisplay = document.getElementById('total-meal-display');
+            const dailyMealInput = document.getElementById('meal-input');
+            const dynamicMonthPill = document.getElementById('dynamic-month-pill');
+            
+            // --- Dynamic Date Logic ---
+            const monthNamesFull = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const monthNamesShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
+            
+            const today = new Date();
+            const currentYear = today.getFullYear();
+            const currentMonthIndex = today.getMonth(); 
+            const todayDay = today.getDate();
 
-        adminLoginBtn.addEventListener('click', () => {
-            loginModal.style.display = 'flex';
-            loginMessage.style.display = 'none';
-            loginForm.reset();
-        });
+            dynamicMonthPill.textContent = `Month: ${monthNamesFull[currentMonthIndex]} ${currentYear}`;
 
-        closeBtn.addEventListener('click', () => {
-            loginModal.style.display = 'none';
-        });
+            const daysInMonth = new Date(currentYear, currentMonthIndex + 1, 0).getDate();
+            const formattedMonthString = (currentMonthIndex + 1).toString().padStart(2, '0');
 
-        window.addEventListener('click', (event) => {
-            if (event.target == loginModal) {
+            for (let i = 1; i <= daysInMonth; i++) {
+                const option = document.createElement('option');
+                const formattedDate = `${currentYear}-${formattedMonthString}-${i.toString().padStart(2, '0')}`;
+                option.value = formattedDate;
+                
+                let suffix = "th";
+                if (i % 10 === 1 && i !== 11) suffix = "st";
+                else if (i % 10 === 2 && i !== 12) suffix = "nd";
+                else if (i % 10 === 3 && i !== 13) suffix = "rd";
+                
+                let displayText = `${i}${suffix} ${monthNamesShort[currentMonthIndex]}`;
+                if (i === todayDay) displayText += " (Today)";
+                
+                option.textContent = displayText;
+                dateSelect.appendChild(option);
+            }
+
+            const todayFormatted = `${currentYear}-${formattedMonthString}-${todayDay.toString().padStart(2, '0')}`;
+            dateSelect.value = todayFormatted;
+
+            // --- Webhook Logic ---
+            const WEBHOOK_URL = "https://n8n-56.onrender.com/webhook/get-meal-total"; 
+
+            function extractQuantity(data) {
+                if (Array.isArray(data) && data.length > 0) {
+                    return data[0].totalMealQuantity || data[0].json?.totalMealQuantity || 0;
+                }
+                return data.totalMealQuantity || 0;
+            }
+
+            async function fetchOverallTotal() {
+                totalMealDisplay.innerHTML = `<span class="loading">...</span>`;
+                try {
+                    const response = await fetch(WEBHOOK_URL);
+                    if (!response.ok) throw new Error("Network response error");
+                    const data = await response.json();
+                    totalMealDisplay.innerHTML = extractQuantity(data);
+                } catch (error) {
+                    totalMealDisplay.innerHTML = `<span style="font-size: 16px; color: var(--text-muted); -webkit-text-fill-color: var(--text-muted)">Err</span>`;
+                }
+            }
+
+            async function fetchDailyTotal(dateQuery) {
+                if (!dateQuery) return;
+                dailyMealInput.value = "..."; 
+                try {
+                    const response = await fetch(`${WEBHOOK_URL}?date=${dateQuery}`);
+                    if (!response.ok) throw new Error("Network response error");
+                    const data = await response.json();
+                    dailyMealInput.value = extractQuantity(data);
+                } catch (error) {
+                    dailyMealInput.value = "-";
+                }
+            }
+
+            dateSelect.addEventListener('change', (e) => {
+                fetchDailyTotal(e.target.value);
+            });
+
+            fetchOverallTotal();
+            fetchDailyTotal(todayFormatted);
+
+            // --- Admin Login Modal Logic ---
+            const adminLoginBtn = document.getElementById('admin-login-btn');
+            const loginModal = document.getElementById('login-modal');
+            const closeBtn = document.querySelector('.close-button');
+            const loginForm = document.getElementById('login-form');
+            const loginMessage = document.getElementById('login-message');
+
+            adminLoginBtn.addEventListener('click', () => {
+                loginModal.style.display = 'flex';
+                loginMessage.style.display = 'none';
+                loginForm.reset();
+            });
+
+            closeBtn.addEventListener('click', () => {
                 loginModal.style.display = 'none';
-            }
-        });
+            });
 
-        loginForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-            const userID = document.getElementById('userid').value;
-            const password = document.getElementById('password').value;
-
-            if (userID === "ctg" && password === "Ctg@123") {
-                loginMessage.textContent = "Login Successful! Redirecting...";
-                loginMessage.className = 'message success';
-                loginMessage.style.display = 'block';
-
-                setTimeout(() => {
+            window.addEventListener('click', (event) => {
+                if (event.target == loginModal) {
                     loginModal.style.display = 'none';
-                    adminPanelLink.style.display = 'inline-block';
-                    adminLoginBtn.style.display = 'none';
-                }, 1000);
-            } else {
-                loginMessage.textContent = "Incorrect ID or Password!";
-                loginMessage.className = 'message error';
-                loginMessage.style.display = 'block';
-            }
+                }
+            });
+
+            loginForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const userID = document.getElementById('userid').value;
+                const password = document.getElementById('password').value;
+
+                if (userID === "ctg" && password === "Ctg@123") {
+                    loginMessage.textContent = "Login Successful! Redirecting...";
+                    loginMessage.className = 'message success';
+                    loginMessage.style.display = 'block';
+
+                    setTimeout(() => {
+                        window.location.href = "https://shohidulrpl.github.io/canteen2/";
+                    }, 1000);
+                } else {
+                    loginMessage.textContent = "Incorrect ID or Password!";
+                    loginMessage.className = 'message error';
+                    loginMessage.style.display = 'block';
+                }
+            });
         });
     </script>
 </body>
